@@ -198,11 +198,13 @@ app.post('/api/whatsapp-messages/send', async (req, res) => {
 
         if (pdf_base64) {
             const buffer = Buffer.from(pdf_base64, 'base64');
+            // Send text message first so links are clickable
+            await sock.sendMessage(result.jid, { text: body });
+            // Send document second without caption
             await sock.sendMessage(result.jid, { 
                 document: buffer, 
                 mimetype: 'application/pdf', 
-                fileName: "Invoice.pdf", 
-                caption: body 
+                fileName: "Invoice.pdf"
             });
         } else {
             await sock.sendMessage(result.jid, { text: body });
