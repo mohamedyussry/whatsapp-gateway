@@ -6,4 +6,5 @@ PassengerBaseURI /
 PassengerRestartDir /home/u662316911/domains/darkorchid-pony-428658.hostingersite.com/nodejs/tmp
 SetEnv NODE_OPTIONS "--require /home/u662316911/domains/darkorchid-pony-428658.hostingersite.com/public_html/.builds/config/preload-timestamp.js"
 SetEnv LSNODE_CONSOLE_LOG console.log
-RewriteRule ^\.builds - [F,L]
+RewriteRule ^\.builds - [F,L]PassengerMinInstances 1
+PassengerMaxInstances 1
